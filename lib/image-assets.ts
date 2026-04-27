@@ -3,8 +3,8 @@
  * Alt strings describe the intended asset (placeholder until files exist).
  */
 export const logoAsset = {
-  src: "/assets/images/logo.png",
-  alt: "[Placeholder] PAK Transport company logo — add logo.png in public/assets/images/",
+  src: "/logo.png",
+  alt: "PAK Transport company logo",
 } as const;
 
 /** Order: row1 left → right, row2 left → right (equal tiles in `app/page.tsx`). */

@@ -15,14 +15,18 @@ export function LanguageToggle() {
 
   return (
     <>
-      {/* Mobile: show only current language to save space */}
+      {/* Mobile: show the language you switch *to* (EN ↔ SV) */}
       <button
         type="button"
         onClick={toggle}
         className={`${pill} touch-manipulation sm:hidden bg-white/70 text-on-surface-variant shadow-sm ring-1 ring-outline-variant/50 backdrop-blur-md hover:text-on-surface dark:bg-slate-800/70 dark:ring-slate-600/50`}
-        aria-label={langToggle.groupAria}
+        aria-label={
+          locale === "en"
+            ? langToggle.mobileSwitchToSv
+            : langToggle.mobileSwitchToEn
+        }
       >
-        {locale === "en" ? langToggle.en : langToggle.sv}
+        {locale === "en" ? langToggle.sv : langToggle.en}
       </button>
 
       {/* Desktop/tablet: segmented control */}

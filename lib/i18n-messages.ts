@@ -2,7 +2,14 @@ export type Locale = "en" | "sv";
 
 export type Messages = {
   nav: { getQuote: string };
-  langToggle: { groupAria: string; en: string; sv: string };
+  langToggle: {
+    groupAria: string;
+    en: string;
+    sv: string;
+    /** Mobile pill shows the *other* language; aria describes the tap action. */
+    mobileSwitchToEn: string;
+    mobileSwitchToSv: string;
+  };
   hero: {
     kicker: string;
     lineBeforeHighlight: string;
@@ -53,6 +60,8 @@ export const en: Messages = {
     groupAria: "Site language",
     en: "EN",
     sv: "SV",
+    mobileSwitchToEn: "Switch to English",
+    mobileSwitchToSv: "Switch to Swedish",
   },
   hero: {
     kicker: "Coming Soon",
@@ -121,6 +130,8 @@ export const sv: Messages = {
     groupAria: "Språk på webbplatsen",
     en: "EN",
     sv: "SV",
+    mobileSwitchToEn: "Byt till engelska",
+    mobileSwitchToSv: "Byt till svenska",
   },
   hero: {
     kicker: "Kommer snart",

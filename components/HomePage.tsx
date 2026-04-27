@@ -68,7 +68,10 @@ export function HomePage() {
               </div>
             </div>
           </div>
-          <div id="quote" className="scroll-mt-28 sticky top-28 lg:col-span-5">
+          <div
+            id="quote"
+            className="scroll-mt-28 lg:sticky lg:top-28 lg:col-span-5"
+          >
             <div className="glass-panel rounded-2xl p-8 md:p-12 shadow-2xl shadow-secondary/10">
               <InquiryForm idPrefix="quote" />
             </div>

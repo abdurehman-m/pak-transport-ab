@@ -25,10 +25,10 @@ export function Navbar({ logoAlt }: NavbarProps) {
             <Image
               src={logoAsset.src}
               alt={logoAlt}
-              width={160}
-              height={48}
+              width={300}
+              height={88}
               unoptimized
-              className="h-10 w-auto max-w-[160px] object-contain object-left"
+              className="h-14 w-auto max-w-[300px] object-contain object-left"
               priority
             />
           </Link>
