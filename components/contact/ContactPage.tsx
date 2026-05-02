@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { InquiryForm } from "@/components/InquiryForm";
-import { Navbar } from "@/components/Navbar";
+import { InquiryForm } from "@/components/contact/InquiryForm";
+import { Navbar } from "@/components/navbar/Navbar";
 import { galleryAssets } from "@/lib/image-assets";
 import { useLanguage } from "@/components/LanguageProvider";
 
-export function HomePage() {
+export function ContactPage() {
   const { messages } = useLanguage();
   const { hero, footer, images } = messages;
 

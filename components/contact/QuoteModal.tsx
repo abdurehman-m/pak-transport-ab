@@ -3,7 +3,7 @@
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { InquiryForm } from "@/components/InquiryForm";
+import { InquiryForm } from "@/components/contact/InquiryForm";
 import { useLanguage } from "@/components/LanguageProvider";
 
 type QuoteModalProps = {
