@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { Footer } from "@/components/ui/Footer";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -89,7 +90,10 @@ export default function RootLayout({
             __html: JSON.stringify(localBusinessLd),
           }}
         />
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          {children}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

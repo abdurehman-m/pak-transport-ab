@@ -3,56 +3,56 @@
 import { useRef } from "react";
 import { Navbar } from "@/components/navbar/Navbar";
 import { InquiryForm } from "@/components/contact/InquiryForm";
-import {
-  CheckCircle2, Truck, Package, Zap,
-  Thermometer, Shield, Clock, Phone, Mail, MapPin
-} from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import Image from "next/image";
+import { CheckCircle2, Phone, Mail, MapPin } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const HERO_IMAGE = "/assets/images/hero-bg.png";
 const OFFICE_IMAGE = "/assets/images/pak-transport-office.png";
-const FLEET_IMAGE_1 = "/assets/images/fleet-placeholder.png";
-const FLEET_IMAGE_2 = "/assets/images/services-placeholder.png";
-const FLEET_IMAGE_3 = "/assets/images/contact-placeholder.png";
 
 const GREEN = "#6ab04c";
 const BLUE = "#4a7fa8";
 
-const stats = [
-  { value: "10+", label: "Modern Vehicles" },
-  { value: "500+", label: "Tons Handled" },
-  { value: "50+", label: "Dedicated Staff" },
-  { value: "10+", label: "Years Experience" },
-];
-
-const services = [
-  { icon: <Truck className="w-7 h-7" />, title: "Full & Part Loads", desc: "Whether you have a full truckload or a partial shipment, we provide cost-effective solutions across the country." },
-  { icon: <Package className="w-7 h-7" />, title: "General Cargo", desc: "We handle a wide variety of general cargo with utmost care, ensuring safe and secure transport start to finish." },
-  { icon: <Zap className="w-7 h-7" />, title: "Express Deliveries", desc: "For time-sensitive shipments, our express delivery service guarantees fast and punctual delivery to meet your deadlines." },
-  { icon: <Thermometer className="w-7 h-7" />, title: "Temperature Controlled", desc: "Temperature-controlled transport solutions ensuring your perishable goods remain fresh and safe throughout transit." },
-  { icon: <Shield className="w-7 h-7" />, title: "Secure Transport", desc: "Specialized transport for high-value goods adhering to strict safety and compliance standards at all times." },
-  { icon: <Clock className="w-7 h-7" />, title: "24/7 Operations", desc: "Round-the-clock operations to ensure your cargo is always moving, no matter the time or day." },
-];
-
-const fleet = [
-  { src: FLEET_IMAGE_1, name: "Our Fleet", desc: "Modern trucks maintained to the highest safety standards." },
-  { src: FLEET_IMAGE_2, name: "Garage & Workshop", desc: "In-house servicing to keep every vehicle in peak condition." },
-  { src: FLEET_IMAGE_3, name: "Depot & Terminal", desc: "Strategic locations enabling efficient route planning." },
-];
-
-const WhatsAppSVG = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-  </svg>
-);
-
-const contacts = [
-  { icon: <WhatsAppSVG />, label: "WhatsApp", value: "+92 300 1234567", href: "https://wa.me/923001234567", bg: "bg-green-50 border-green-100", iconColor: "text-green-600" },
-  { icon: <Phone className="w-5 h-5" />, label: "Phone", value: "+92 300 1234567", href: "tel:+923001234567", bg: "bg-[#6ab04c]/10 border-[#6ab04c]/20", iconColor: "text-[#6ab04c]" },
-  { icon: <Mail className="w-5 h-5" />, label: "Email", value: "info@paktransport.com", href: "mailto:info@paktransport.com", bg: "bg-[#4a7fa8]/10 border-[#4a7fa8]/20", iconColor: "text-[#4a7fa8]" },
-  { icon: <MapPin className="w-5 h-5" />, label: "Address", value: "Karachi, Pakistan", href: null, bg: "bg-gray-50 border-gray-200", iconColor: "text-gray-500" },
-];
-
 export function AboutPage() {
+  const { messages } = useLanguage();
+  const { hero, page } = messages;
+  const { aboutSection, contactSection, contactInfo } = page;
+
+  const contacts = [
+    {
+      icon: FaWhatsapp,
+      title: contactInfo.whatsapp,
+      value: "+46 76 190 07 86",
+      href: "https://wa.me/46761900786",
+      openNew: true,
+      clickable: true,
+    },
+    {
+      icon: Phone,
+      title: contactInfo.phone,
+      value: "+46 76 190 07 86",
+      href: "tel:+46761900786",
+      openNew: false,
+      clickable: true,
+    },
+    {
+      icon: Mail,
+      title: contactInfo.email,
+      value: "info@paktrasportab.com",
+      href: "mailto:info@paktrasportab.com",
+      openNew: false,
+      clickable: true,
+    },
+    {
+      icon: MapPin,
+      title: contactInfo.address,
+      value: "Sliperigatan 3, 261 35 Landskrona, Sweden",
+      href: "https://www.google.com/maps/search/?api=1&query=Sliperigatan+3,+261+35+Landskrona,+Sweden",
+      openNew: true,
+      clickable: true,
+    },
+  ];
   const contactRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
   const scrollToContact = () => contactRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -89,21 +89,20 @@ export function AboutPage() {
             <span className="text-primary-container">Transport Excellence</span>
           </h1>
           <p className="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-            End-to-end transport solutions designed to optimize your supply chain
-            and ensure every shipment arrives on schedule.
+            {hero.body}
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <button
               onClick={scrollToContact}
               className="touch-manipulation rounded-md bg-primary-container px-8 py-3.5 font-label-bold text-on-primary-container shadow-lg shadow-primary/20 transition-transform active:scale-95"
             >
-              Get a Free Quote
+              {hero.primaryCta}
             </button>
             <button
               onClick={scrollToServices}
               className="px-8 py-3.5 rounded-md border-2 border-white text-white font-bold text-base bg-white/20 hover:bg-white hover:text-gray-900 transition-all"
             >
-              Explore Services
+              {hero.secondaryCta}
             </button>
           </div>
         </div>
@@ -156,57 +155,89 @@ export function AboutPage() {
       <div ref={contactRef}>
         <section id="contact" className="py-10 bg-transparent border-t border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16">
-            <div className="text-center mb-14 animate-in fade-in-50 duration-700">
-              <p className="font-extrabold text-base uppercase tracking-widest mb-1" style={{ color: GREEN }}>Get Started</p>
+            <div className="text-center mb-14">
+              <p className="font-extrabold text-base uppercase tracking-widest mb-1" style={{ color: GREEN }}>
+                {contactSection.label}
+              </p>
               <h2 className="font-display text-display leading-tight text-secondary text-center mb-0">
-                Book a Transport
+                {contactSection.heading}
               </h2>
-              <p className="text-gray-500 mt-1 max-w-xl mx-auto">Reach out for a transport quote — we'll respond as soon as we can.</p>
+              <p className="text-gray-500 mt-1 max-w-xl mx-auto">{contactSection.body}</p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
-              <div className="lg:col-span-2 space-y-4 animate-in fade-in-50 duration-700">
-                {contacts.map((c) => {
-                  const content = (
-                    <>
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${c.iconColor} bg-white shadow-sm shrink-0`}>
-                        {c.icon}
+              <div className="lg:col-span-2 flex flex-col gap-4">
+
+                <div className="bg-white/40 backdrop-blur-lg border-2 border-white/30 p-8 rounded-2xl shadow-2xl shadow-black/20">
+                  <div className="relative w-full max-w-sm h-40 mb-3">
+                    <Image
+                      src="/logo.png"
+                      alt="PAK Transport"
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
+
+                  {/* Elegant Separator */}
+                  <div className="flex items-center justify-center mb-4 px-8">
+                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#9acd32]/30 to-transparent" />
+                    <div className="mx-4">
+                      <div className="w-2 h-2 rounded-full bg-[#9acd32]/50 animate-pulse" />
+                    </div>
+                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#9acd32]/30 to-transparent" />
+                  </div>
+
+                  <p className="text-gray-600 text-center italic text-lg max-w-md">
+                    Reliable & Efficient Transport Excellence
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  {contacts.map((item) => {
+                    const content = (
+                      <div className="flex flex-col items-center text-center p-6 h-full">
+                        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#9acd32] to-[#7ab02a] flex items-center justify-center mb-4">
+                          <item.icon className="w-6 h-6 text-white" />
+                        </div>
+                        <h4 className="font-semibold text-secondary mb-2">{item.title}</h4>
+                        <p className="text-gray-600 text-sm">{item.value}</p>
                       </div>
-                      <div>
-                        <p className="text-xs text-gray-400">{c.label}</p>
-                        <p className="text-sm font-semibold text-gray-800">{c.value}</p>
-                      </div>
-                      {c.href && <span className="ml-auto text-gray-300 text-lg">→</span>}
-                    </>
-                  );
-                  
-                  if (c.href) {
-                    return (
+                    );
+
+                    return item.clickable ? (
                       <a
-                        key={c.label}
-                        href={c.href}
-                        target={c.label === "WhatsApp" ? "_blank" : undefined}
-                        rel={c.label === "WhatsApp" ? "noopener noreferrer" : undefined}
-                        className={`flex items-center gap-4 px-5 py-4 rounded-2xl border ${c.bg} cursor-pointer hover:shadow-sm transition-shadow`}
+                        key={item.title}
+                        href={item.href}
+                        target={item.title === 'WhatsApp' || item.title === 'Address' ? '_blank' : undefined}
+                        rel={item.title === 'WhatsApp' || item.title === 'Address' ? 'noopener noreferrer' : undefined}
+                        className="bg-white/20 backdrop-blur-lg rounded-none border border-[#9acd32]/40 shadow-sm hover:border-[#9acd32] hover:bg-white/25 hover:shadow-md transition-all duration-300 cursor-pointer"
                       >
                         {content}
                       </a>
+                    ) : (
+                      <div
+                        key={item.title}
+                        className="bg-white/20 backdrop-blur-lg rounded-none border border-[#9acd32]/40 shadow-sm hover:border-[#9acd32] hover:bg-white/25 hover:shadow-md transition-all duration-300"
+                      >
+                        {content}
+                      </div>
                     );
-                  }
-                  
-                  return (
-                    <div
-                      key={c.label}
-                      className={`flex items-center gap-4 px-5 py-4 rounded-2xl border ${c.bg}`}
-                    >
-                      {content}
+                  })}
+                </div>
+                <div className="flex justify-center mt-6">
+                  <a
+                    href="mailto:booking@paktrasportab.com"
+                    className="bg-white/20 backdrop-blur-lg rounded-none border border-[#9acd32]/40 shadow-sm hover:border-[#9acd32] hover:bg-white/25 hover:shadow-md transition-all duration-300 cursor-pointer px-6 py-4 flex flex-col items-center text-center"
+                  >
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#9acd32] to-[#7ab02a] flex items-center justify-center mb-4">
+                      <Mail className="w-6 h-6 text-white" />
                     </div>
-                  );
-                })}
-                <p className="text-xs text-gray-400 mt-4 pl-1">We&apos;ll respond within a few hours.</p>
+                    <h4 className="font-semibold text-secondary mb-2">{contactSection.bookingTitle}</h4>
+                    <p className="text-gray-600 text-sm">{contactSection.bookingEmail}</p>
+                  </a>
+                </div>
               </div>
 
-              <div className="lg:col-span-3 animate-in fade-in-50 duration-700 delay-100">
-                <div className="glass-panel rounded-2xl p-8 md:p-10 shadow-2xl shadow-secondary/10">
+              <div className="lg:col-span-3">
+                <div className="bg-white/40 backdrop-blur-lg border-2 border-white/30 rounded-2xl p-8 md:p-10 shadow-2xl shadow-black/20">
                   <InquiryForm idPrefix="about" />
                 </div>
               </div>

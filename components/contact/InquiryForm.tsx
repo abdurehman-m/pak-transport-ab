@@ -21,6 +21,10 @@ const defaultFormValues: ContactFormValues = {
   inquiry: "",
   message: "",
   fax_number: "",
+  pickupLocation: "",
+  deliveryLocation: "",
+  pickupDate: "",
+  deliveryDate: "",
 };
 
 type SubmitBanner =
@@ -112,13 +116,15 @@ export function InquiryForm({
       <header className="border-b border-outline-variant/50 pb-4">
         <h2
           id={`${idPrefix}-heading`}
-          className="font-headline-md leading-snug text-secondary"
+          className="text-4xl leading-snug text-secondary"
         >
           {f.title}
         </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-snug text-on-surface-variant">
-          {f.subtitle}
-        </p>
+        {f.subtitle && (
+          <p className="mt-1.5 max-w-2xl text-sm leading-snug text-on-surface-variant">
+            {f.subtitle}
+          </p>
+        )}
       </header>
       <form
         className="relative mt-6 flex flex-col gap-6 [&_label]:text-xs [&_label]:font-semibold [&_label]:uppercase [&_label]:tracking-wide [&_label]:text-on-surface-variant"
@@ -202,51 +208,98 @@ export function InquiryForm({
           />
         </div>
         <div className="flex flex-col gap-3">
-          <label htmlFor={`${idPrefix}-inquiry`}>{f.inquiry}</label>
-          <input
-            id={`${idPrefix}-inquiry`}
-            type="text"
-            className="h-12 w-full rounded-lg border border-outline-variant bg-white px-4 text-sm outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
-            placeholder={f.phInquiry}
-            maxLength={120}
-            aria-invalid={errors.inquiry ? true : undefined}
-            aria-describedby={
-              errors.inquiry ? `${idPrefix}-inquiry-error` : undefined
-            }
-            {...register("inquiry")}
-          />
-          {errors.inquiry ? (
-            <p
-              id={`${idPrefix}-inquiry-error`}
-              className="text-xs text-error"
-              role="alert"
-            >
-              {errors.inquiry.message}
-            </p>
-          ) : null}
-        </div>
-        <div className="flex flex-col gap-3">
-          <label htmlFor={`${idPrefix}-message`}>{f.details}</label>
-          <textarea
-            id={`${idPrefix}-message`}
-            className="min-h-[7rem] w-full resize-y rounded-lg border border-outline-variant bg-white px-4 py-3 text-sm leading-snug outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
-            placeholder={f.phMessage}
-            rows={4}
-            aria-invalid={errors.message ? true : undefined}
-            aria-describedby={
-              errors.message ? `${idPrefix}-message-error` : undefined
-            }
-            {...register("message")}
-          />
-          {errors.message ? (
-            <p
-              id={`${idPrefix}-message-error`}
-              className="text-xs text-error"
-              role="alert"
-            >
-              {errors.message.message}
-            </p>
-          ) : null}
+          <h3 className="text-lg font-semibold text-secondary">{f.shipmentDetails}</h3>
+          <div className="flex flex-col gap-3">
+            <label htmlFor={`${idPrefix}-inquiry`}>{f.inquiry}</label>
+            <input
+              id={`${idPrefix}-inquiry`}
+              type="text"
+              className="h-12 w-full rounded-lg border border-outline-variant bg-white px-4 text-sm outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
+              placeholder={f.phInquiry}
+              maxLength={120}
+              aria-invalid={errors.inquiry ? true : undefined}
+              aria-describedby={
+                errors.inquiry ? `${idPrefix}-inquiry-error` : undefined
+              }
+              {...register("inquiry")}
+            />
+            {errors.inquiry ? (
+              <p
+                id={`${idPrefix}-inquiry-error`}
+                className="text-xs text-error"
+                role="alert"
+              >
+                {errors.inquiry.message}
+              </p>
+            ) : null}
+          </div>
+          <div className="flex flex-col gap-3">
+            <label htmlFor={`${idPrefix}-message`}>{f.details}</label>
+            <textarea
+              id={`${idPrefix}-message`}
+              className="min-h-[7rem] w-full resize-y rounded-lg border border-outline-variant bg-white px-4 py-3 text-sm leading-snug outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
+              placeholder={f.phMessage}
+              rows={4}
+              aria-invalid={errors.message ? true : undefined}
+              aria-describedby={
+                errors.message ? `${idPrefix}-message-error` : undefined
+              }
+              {...register("message")}
+            />
+            {errors.message ? (
+              <p
+                id={`${idPrefix}-message-error`}
+                className="text-xs text-error"
+                role="alert"
+              >
+                {errors.message.message}
+              </p>
+            ) : null}
+          </div>
+          <div className="grid grid-cols-2 gap-6">
+            <div className="flex flex-col gap-3">
+              <label htmlFor={`${idPrefix}-pickupLocation`}>{f.pickupLocation}</label>
+              <input
+                id={`${idPrefix}-pickupLocation`}
+                className="h-12 w-full rounded-lg border border-outline-variant bg-white px-4 text-sm outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
+                placeholder={f.phPickupLocation}
+                type="text"
+                {...register("pickupLocation")}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <label htmlFor={`${idPrefix}-deliveryLocation`}>{f.deliveryLocation}</label>
+              <input
+                id={`${idPrefix}-deliveryLocation`}
+                className="h-12 w-full rounded-lg border border-outline-variant bg-white px-4 text-sm outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
+                placeholder={f.phDeliveryLocation}
+                type="text"
+                {...register("deliveryLocation")}
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-6">
+            <div className="flex flex-col gap-3">
+              <label htmlFor={`${idPrefix}-pickupDate`}>{f.pickupDate}</label>
+              <input
+                id={`${idPrefix}-pickupDate`}
+                className="h-12 w-full rounded-lg border border-outline-variant bg-white px-4 text-sm outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
+                placeholder={f.phPickupDate}
+                type="date"
+                {...register("pickupDate")}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <label htmlFor={`${idPrefix}-deliveryDate`}>{f.deliveryDate}</label>
+              <input
+                id={`${idPrefix}-deliveryDate`}
+                className="h-12 w-full rounded-lg border border-outline-variant bg-white px-4 text-sm outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary"
+                placeholder={f.phDeliveryDate}
+                type="date"
+                {...register("deliveryDate")}
+              />
+            </div>
+          </div>
         </div>
 
         {bannerText ? (

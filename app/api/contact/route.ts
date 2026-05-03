@@ -38,6 +38,12 @@ function buildEmailText(data: ContactApiBody, submittedAt: string) {
     `Details:`,
     data.message,
     "",
+    `Shipment Details:`,
+    `Pickup Location: ${data.pickupLocation?.trim() || "(not provided)"}`,
+    `Delivery Location: ${data.deliveryLocation?.trim() || "(not provided)"}`,
+    `Pickup Date: ${data.pickupDate?.trim() || "(not provided)"}`,
+    `Delivery Date (Est.): ${data.deliveryDate?.trim() || "(not provided)"}`,
+    "",
     `Submitted Time: ${submittedAt}`,
   ].join("\n");
 }

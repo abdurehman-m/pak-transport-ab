@@ -25,6 +25,10 @@ export function createContactFormSchema(t: ContactValidationCopy) {
       .min(1, t.messageRequired)
       .min(10, t.messageMin),
     fax_number: z.string().optional(),
+    pickupLocation: z.string().trim().optional(),
+    deliveryLocation: z.string().trim().optional(),
+    pickupDate: z.string().trim().optional(),
+    deliveryDate: z.string().trim().optional(),
   });
 }
 
@@ -40,6 +44,10 @@ export const contactApiBodySchema = z.object({
   inquiry: z.string().trim().min(1).max(120),
   message: z.string().trim().min(10),
   fax_number: z.string().optional(),
+  pickupLocation: z.string().trim().optional(),
+  deliveryLocation: z.string().trim().optional(),
+  pickupDate: z.string().trim().optional(),
+  deliveryDate: z.string().trim().optional(),
 });
 
 export type ContactApiBody = z.infer<typeof contactApiBodySchema>;
