@@ -130,7 +130,7 @@ export function AboutPage() {
                 Our mission is to provide seamless, dependable transport services, ensuring your cargo reaches its destination safely and on time. We combine modern fleet management with a personal touch to meet and exceed your expectations.
               </p>
               <ul className="space-y-3 mb-8">
-                {["Years of Trusted Service", "Strong Client Relationships", "Modern Fleet Management"].map((item) => (
+                {["10+ Years of Trusted Service", "Strong Client Relationships", "Modern Fleet Management"].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-gray-700">
                     <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: GREEN }} />
                     {item}
